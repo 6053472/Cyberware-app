@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <!--
+    Relative base: the app works from the domain root and from any subfolder
+    (e.g. https://example.nl/cyberware/) without rebuilding. Navigation uses
+    hash URLs, so no server rewrite rules are needed.
+  -->
+  <base href="./">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Cyberware: leer spelenderwijs phishing, oplichting en andere online risico's herkennen.">
+  <meta name="theme-color" content="#F4F2ED" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111316" media="(prefers-color-scheme: dark)">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Cyberware">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Cyberware</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #F4F2ED; }
+    @media (prefers-color-scheme: dark) { html, body { background: #111316; } }
+    #splash {
+      position: fixed; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 16px;
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      color: #656A72; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase;
+      transition: opacity 250ms ease-out;
+    }
+    #splash .mark {
+      width: 56px; height: 56px; border-radius: 6px; background: #15171B;
+      display: flex; align-items: center; justify-content: center;
+      color: #F4F2ED; font-size: 24px; font-weight: 600; letter-spacing: 0; text-transform: none;
+    }
+    #splash .mark span { color: #2B44D6; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-color-scheme: dark) {
+      #splash { color: #9BA0A8; }
+      #splash .mark { background: #23272E; }
+      #splash .mark span { color: #7487FF; }
+    }
+  </style>
+</head>
+<body>
+  <div id="splash" aria-label="Cyberware wordt geladen">
+    <div class="mark">&gt;<span>_</span></div>
+    <div>Cyberware laden</div>
+  </div>
+  <noscript>Cyberware heeft JavaScript nodig om te werken.</noscript>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('splash');
+      if (!s) return;
+      s.style.opacity = '0';
+      setTimeout(function () { s.remove(); }, 300);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
